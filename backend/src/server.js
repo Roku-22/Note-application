@@ -1,9 +1,12 @@
 import express from "express";
 import notesRoutes from "./routes/notesRoutes.js"
 import { connectDB } from "./config/db.js";
+import dotenv from "dotenv"
+
+dotenv.config();
 
 const app = express();
-
+const PORT = process.env.PORT
 //NOTE: An endpoint is a combination of a URL + HTTP method that lets the cliennt interact witha specific resource
 connectDB();
 
@@ -11,8 +14,8 @@ connectDB();
 app.use("/api/notes", notesRoutes);
 
 
-app.listen(5001, () => {
-  console.log("Server started on port: 5001");
+app.listen(PORT, () => {
+  console.log("Server started on port:", PORT);
 });
 
 //mongodb+srv://roku_db_user:4X7RFx7FLdAha8bG@cluster0.afjmhqd.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
