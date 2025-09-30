@@ -13,8 +13,8 @@ POST {{baseUrl}}{{apiPath}}
 Content-Type: application/json
 
 {
-  "title": "Sample Note Title",
-  "content": "This is the content of my sample note. It can contain any text."
+  "title": "Fourth note",
+  "content": "This is my fourth note. It can contain any text."
 }
 
 ###
@@ -33,14 +33,12 @@ Content-Type: application/json
 ###
 
 ### 4. Update Note (Replace :id with actual note ID)
-PUT {{baseUrl}}{{apiPath}}/1
+PUT {{baseUrl}}{{apiPath}}/68dba93c0e224f615af60484
 Content-Type: application/json
 
 {
-  "title": "Updated Note Title",
-  "content": "This note has been updated with new content.",
-  "category": "Personal",
-  "tags": ["updated", "modified"]
+  "title": "First note (updated title)",
+  "content": "This note has been updated again with new content."
 }
 
 ###
@@ -57,7 +55,7 @@ Content-Type: application/json
 ###
 
 ### 6. Delete a Note (Replace :id with actual note ID)
-DELETE {{baseUrl}}{{apiPath}}/1
+DELETE {{baseUrl}}{{apiPath}}/68dbad0a962141b24744e234
 Content-Type: application/json
 
 ###
