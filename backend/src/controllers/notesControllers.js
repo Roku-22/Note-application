@@ -1,6 +1,7 @@
 import Note from "../models/Note.js";
 
-export async function getAllNotes(req, res) {
+// if a variable is not used in the argument, it can be replaced with "_"
+export async function getAllNotes(_, res) { 
   try {
     const notes = await Note.find().sort({createdAt: 1}); // 1 oldest first (asc) and -1 newest first (desc) 
     res.status(200).json(notes);
