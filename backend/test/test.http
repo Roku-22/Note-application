@@ -8,7 +8,19 @@ Content-Type: application/json
 
 ###
 
-### 2. Create a New Note
+### 2. Get Note By ID (Replace with actual note ID)
+GET {{baseUrl}}{{apiPath}}/68dbac2c56c8f9dcd14fafe1
+Content-Type: application/json
+
+###
+
+### 3. Get Note By ID - Test with different ID
+GET {{baseUrl}}{{apiPath}}/67016a6f4c41b728f68af595
+Content-Type: application/json
+
+###
+
+### 4. Create a New Note
 POST {{baseUrl}}{{apiPath}}
 Content-Type: application/json
 
@@ -19,7 +31,7 @@ Content-Type: application/json
 
 ###
 
-### 3. Create Another Note for Testing
+### 5. Create Another Note for Testing
 POST {{baseUrl}}{{apiPath}}
 Content-Type: application/json
 
@@ -32,7 +44,7 @@ Content-Type: application/json
 
 ###
 
-### 4. Update Note (Replace :id with actual note ID)
+### 6. Update Note (Replace :id with actual note ID)
 PUT {{baseUrl}}{{apiPath}}/68dba93c0e224f615af60484
 Content-Type: application/json
 
@@ -43,7 +55,7 @@ Content-Type: application/json
 
 ###
 
-### 5. Update Note with Partial Data
+### 7. Update Note with Partial Data
 PUT {{baseUrl}}{{apiPath}}/2
 Content-Type: application/json
 
@@ -54,25 +66,25 @@ Content-Type: application/json
 
 ###
 
-### 6. Delete a Note (Replace :id with actual note ID)
+### 8. Delete a Note (Replace :id with actual note ID)
 DELETE {{baseUrl}}{{apiPath}}/68dbad0a962141b24744e234
 Content-Type: application/json
 
 ###
 
-### 7. Delete Another Note
+### 9. Delete Another Note
 DELETE {{baseUrl}}{{apiPath}}/2
 Content-Type: application/json
 
 ###
 
-### 8. Test Error Cases - Try to get a deleted note
+### 10. Test Error Cases - Try to get a deleted note
 GET {{baseUrl}}{{apiPath}}/999
 Content-Type: application/json
 
 ###
 
-### 9. Test Error Cases - Try to update non-existent note
+### 11. Test Error Cases - Try to update non-existent note
 PUT {{baseUrl}}{{apiPath}}/999
 Content-Type: application/json
 
@@ -83,13 +95,13 @@ Content-Type: application/json
 
 ###
 
-### 10. Test Error Cases - Try to delete non-existent note
+### 12. Test Error Cases - Try to delete non-existent note
 DELETE {{baseUrl}}{{apiPath}}/999
 Content-Type: application/json
 
 ###
 
-### 11. Create Note with Minimal Data
+### 13. Create Note with Minimal Data
 POST {{baseUrl}}{{apiPath}}
 Content-Type: application/json
 
@@ -99,7 +111,7 @@ Content-Type: application/json
 
 ###
 
-### 12. Create Note with Empty/Invalid Data (for validation testing)
+### 14. Create Note with Empty/Invalid Data (for validation testing)
 POST {{baseUrl}}{{apiPath}}
 Content-Type: application/json
 
