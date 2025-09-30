@@ -10,6 +10,8 @@ const PORT = process.env.PORT
 //NOTE: An endpoint is a combination of a URL + HTTP method that lets the cliennt interact witha specific resource
 connectDB();
 
+//middleware
+app.use(express.json())
 
 app.use("/api/notes", notesRoutes);
 

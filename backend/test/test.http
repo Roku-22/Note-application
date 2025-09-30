@@ -1,0 +1,113 @@
+### Variables
+@baseUrl = http://localhost:5001
+@apiPath = /api/notes
+
+### 1. Get All Notes
+GET {{baseUrl}}{{apiPath}}
+Content-Type: application/json
+
+###
+
+### 2. Create a New Note
+POST {{baseUrl}}{{apiPath}}
+Content-Type: application/json
+
+{
+  "title": "Sample Note Title",
+  "content": "This is the content of my sample note. It can contain any text."
+}
+
+###
+
+### 3. Create Another Note for Testing
+POST {{baseUrl}}{{apiPath}}
+Content-Type: application/json
+
+{
+  "title": "Meeting Notes",
+  "content": "Discuss project timeline and deliverables for Q4",
+  "category": "Work",
+  "tags": ["meeting", "project", "Q4"]
+}
+
+###
+
+### 4. Update Note (Replace :id with actual note ID)
+PUT {{baseUrl}}{{apiPath}}/1
+Content-Type: application/json
+
+{
+  "title": "Updated Note Title",
+  "content": "This note has been updated with new content.",
+  "category": "Personal",
+  "tags": ["updated", "modified"]
+}
+
+###
+
+### 5. Update Note with Partial Data
+PUT {{baseUrl}}{{apiPath}}/2
+Content-Type: application/json
+
+{
+  "title": "Partially Updated Meeting Notes",
+  "content": "Updated content: Project timeline moved to next quarter"
+}
+
+###
+
+### 6. Delete a Note (Replace :id with actual note ID)
+DELETE {{baseUrl}}{{apiPath}}/1
+Content-Type: application/json
+
+###
+
+### 7. Delete Another Note
+DELETE {{baseUrl}}{{apiPath}}/2
+Content-Type: application/json
+
+###
+
+### 8. Test Error Cases - Try to get a deleted note
+GET {{baseUrl}}{{apiPath}}/999
+Content-Type: application/json
+
+###
+
+### 9. Test Error Cases - Try to update non-existent note
+PUT {{baseUrl}}{{apiPath}}/999
+Content-Type: application/json
+
+{
+  "title": "This should fail",
+  "content": "Note doesn't exist"
+}
+
+###
+
+### 10. Test Error Cases - Try to delete non-existent note
+DELETE {{baseUrl}}{{apiPath}}/999
+Content-Type: application/json
+
+###
+
+### 11. Create Note with Minimal Data
+POST {{baseUrl}}{{apiPath}}
+Content-Type: application/json
+
+{
+  "title": "Minimal Note"
+}
+
+###
+
+### 12. Create Note with Empty/Invalid Data (for validation testing)
+POST {{baseUrl}}{{apiPath}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "content": ""
+}
+
+###
