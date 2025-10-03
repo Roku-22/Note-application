@@ -2,6 +2,7 @@ import express from "express";
 import notesRoutes from "./routes/notesRoutes.js"
 import { connectDB } from "./config/db.js";
 import dotenv from "dotenv"
+import ratelimiter from "./middleware/ratelimiter.js";
 
 dotenv.config();
 
@@ -11,7 +12,14 @@ const PORT = process.env.PORT
 connectDB();
 
 //middleware
-app.use(express.json())
+app.use(express.json()) //this middleware will parse JSON bodies: req.body
+app.use(ratelimiter)
+
+//simple custom middleware
+//app.use((req,res,next) =>{
+  //console.log("We got a new request") 
+  //next()  
+//})
 
 app.use("/api/notes", notesRoutes);
 
