@@ -3,6 +3,8 @@ import Navbar from "../components/Navbar"
 import RateLimitedUI from "../components/RateLimitedUI"
 import axios from "axios"
 import toast from "react-hot-toast"
+import NoteCard from "../components/NoteCard"
+
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false)
   const [notes, setNotes] = useState([])
@@ -39,6 +41,13 @@ const HomePage = () => {
 
       <div className="max-w-7xl mx-auto p-4 mt-6">
         {loading && <div className="text-center text-primary py-10">Loading notes...</div>}
+
+        {!loading && notes.length === 0 && !isRateLimited && (
+          <div className="text-center py-20">
+            <h2 className="text-2xl font-bold text-base-content mb-4">No notes yet</h2>
+            <p className="text-base-content/70 mb-6">Start creating your first note!</p>
+          </div>
+        )}
 
         {notes.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
