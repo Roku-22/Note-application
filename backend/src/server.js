@@ -13,13 +13,14 @@ const PORT = process.env.PORT;
 //NOTE: An endpoint is a combination of a URL + HTTP method that lets the cliennt interact witha specific resource
 
 //middleware
-app.use(express.json()); //this middleware will parse JSON bodies: req.body
-//app.use(ratelimiter); need to update upstash credentials for permanent fix
 app.use(
   cors({
     origin: "http://localhost:5173",
   })
 );
+app.use(express.json()); //this middleware will parse JSON bodies: req.body
+app.use(ratelimiter); 
+
 
 
 //simple custom middleware
