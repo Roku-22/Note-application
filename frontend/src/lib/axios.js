@@ -1,7 +1,8 @@
-import axio from "axios"
+import axios from "axios"
 
+// Ensure we use the correct axios option name: baseURL (not baseUrl)
 const api = axios.create({
-  baseUrl: "http://localhost:5001/api"
+  baseURL: "http://localhost:5001/api"
 })
 
 export default api
