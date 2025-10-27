@@ -1,8 +1,27 @@
 import { Link } from "react-router";
 import { PenSquareIcon, Trash2Icon } from "lucide-react";
 import {formatDate} from "../lib/utils"
+import api from "../lib/axios";
+import toast from "react-hot-toast";
 
-const NoteCard = ({ note }) => {
+const NoteCard = ({ note, setNotes}) => {
+
+  const handleDelete = async (e, id) =>{
+    e.preventDefault() //get rids of the navigation behavior
+
+    if (!window.confirm("Are you sure you want to delete this note?")) {
+      return
+    }
+
+    try {
+      await api.delete(`/notes/${id}`)
+      setNotes((prev) => prev.filter(note => note._id !== id)) //get rids of the deleted note
+      toast.success("Note deleted successfully")
+    } catch (error) {
+      toast.error("Failed to delete the note")
+      console.log("error in handDelete", error)
+    }
+  }
   return (
     <Link
       to={`/note/${note._id}`}
@@ -15,7 +34,7 @@ const NoteCard = ({ note }) => {
           <span className="text-sm text-base-content/60">{formatDate(note.createdAt)}</span>
           <div className="flex items-center gap-1">
             <PenSquareIcon className="size-4" />
-            <button className="btn btn-ghost btn-xs text-error">
+            <button className="btn btn-ghost btn-xs text-error" onClick={(e) => handleDelete(e, note._id)}>
               <Trash2Icon className="size-4" />
             </button>
           </div>
